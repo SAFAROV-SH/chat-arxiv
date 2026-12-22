@@ -40,7 +40,6 @@ curl -fsSL https://deb.nodesource.com/setup_24.x | sudo bash -
 sudo apt install -y nodejs nginx git certbot python3-certbot-nginx
 
 sudo useradd --system --home /opt/chat-arxiv --shell /usr/sbin/nologin arxiv
-# repo yopiq: gh auth login yoki deploy key kerak
 sudo git clone https://github.com/SAFAROV-SH/chat-arxiv.git /opt/chat-arxiv
 cd /opt/chat-arxiv
 sudo npm ci --omit=dev --ignore-scripts
