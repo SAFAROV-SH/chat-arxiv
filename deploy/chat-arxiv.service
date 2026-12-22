@@ -1,0 +1,23 @@
+# /etc/systemd/system/chat-arxiv.service
+[Unit]
+Description=Chat Arxiv (Telegram bot + mini app)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=arxiv
+WorkingDirectory=/opt/chat-arxiv
+ExecStart=/usr/bin/node src/index.js
+Restart=always
+RestartSec=3
+TimeoutStopSec=15
+MemoryMax=1200M
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/chat-arxiv/data
+
+[Install]
+WantedBy=multi-user.target
